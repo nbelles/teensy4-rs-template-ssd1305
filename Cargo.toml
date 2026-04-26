@@ -1,0 +1,24 @@
+[package]
+name = "teensy4-rs-template-ssd1305"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rtic = { version = "2", features = ["thumbv7-backend"] }
+rtic-monotonics = { version = "1", default-features = false, features = ["cortex-m-systick"] }
+
+imxrt-log = { version = "0.1", default-features = false, features = ["log", "usbd"] }
+log = { version = "0.4", features = ["max_level_debug", "release_max_level_info"] }
+
+teensy4-panic = { version = "0.2", features = ["log"] }
+cortex-m = "0.7"
+
+# I2C trait for SSD1305 display driver
+embedded-hal = "0.2"
+
+[dependencies.teensy4-bsp]
+git = "https://github.com/mciantyre/teensy4-rs"
+features = ["rt"]
+
+[profile.release.build-override]
+opt-level = 0
